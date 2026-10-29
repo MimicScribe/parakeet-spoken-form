@@ -17,12 +17,13 @@ M = "¡"
 COUNTED = ("¡", "¿", "¡¡")  # copy 1, copy 2, copy 3 and later (counted mode); M stays the single-marker mode's symbol
 DIGITW = {"zero": "0", "oh": "0", "o": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
           "seven": "7", "eight": "8", "nine": "9"}
-NUMWORDS = set("zero oh one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
-               "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion".split())
-SCALE = {"hundred", "thousand", "million", "billion", "trillion"}
-MULTIPLIER = {"double", "triple", "quadruple", "quintuple", "treble"}
-TENS_TEENS = set("ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty "
-                 "seventy eighty ninety".split())
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import numvocab as NV  # noqa: E402  (one shared number-word vocabulary)
+NUMWORDS = set(NV.NUMBER_WORDS) | {"oh"}
+SCALE = set(NV.SCALES)
+MULTIPLIER = set(NV.MULTIPLIERS)
+TENS_TEENS = set(NV.TEENS) | set(NV.TENS)
 AMBIGUOUS = {"one", "oh"}  # a pronoun / interjection unless another number word sits beside the run
 _core = lambda t: re.sub(r"^[\"'(]+|[\"').,;:!?]+$", "", t).lower()  # noqa: E731
 
