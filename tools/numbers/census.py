@@ -17,6 +17,7 @@ MIX MODE (text only, no audio): python3 -I census.py --mix SPEC.json
 import argparse, collections, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # works under python -I
 import neardup
+import numvocab
 
 U = {w: i for i, w in enumerate("zero one two three four five six seven eight nine".split())} | {"oh": 0}
 T = {w: 10 + i for i, w in enumerate("ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
@@ -215,7 +216,10 @@ def q(xs):
 def share(c, keys, n): return sum(c.get(k, 0) for k in keys) / max(n, 1)
 
 
-NUMWORDS = (neardup.NW | neardup.ORD | neardup.DECADES) - {"oh", "o", "point", "double", "triple", "tens", "hundreds", "thousands", "millions", "billions", "dozens"}
+# the shared number vocabulary (numvocab: includes trillion / nought) plus an explicit, separate set of ordinals / decades the census also treats as number
+# content; 'point' is excluded here as before (a decimal point is a separator, not a number to count)
+CENSUS_EXTRAS = (neardup.ORD | neardup.DECADES) - {"tens", "hundreds", "thousands", "millions", "billions", "dozens"}
+NUMWORDS = (numvocab.NUMBER_WORDS | CENSUS_EXTRAS) - {"point"}
 
 
 def digit_strings(t):  # all digit strings >= 5 long in a label: written digits or spoken digit-by-digit runs
