@@ -1,0 +1,11 @@
+# Release history
+
+Public Hugging Face releases for [`MimicScribe/parakeet-ultra-spoken-coreml`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml) (all weights derived from Parakeet Ultra / `parakeet-tdt-0.6b-v3`).
+
+| Date | HF Revision | Architecture / Export | Summary |
+|---|---|---|---|
+| **2026-12-01** | [`e2061ca2`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/e2061ca242a3b59960ebb615041217ec6c69e4f1) | Encoder L20–23 **FP16** + L0–19 INT8, Decoder, Joint | Eliminates residual live-preview English digit flashes (`0/825` unseen meetings, `0/2,883` dense held-out English, `23/124 → 1/122` targeted sites); `22.10%` unseen AMI WER (`−0.59 pp`), `2,228/2,425` unseen Earnings-22 figures (`+59`), `146/171` currencies (`0` mangled/front-only/stray), `640/661` at `1.4×` fast speech. |
+| **2026-11-25** | [`9e462b9f`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/9e462b9f9d06b61ff3358bb46ba39400b7a91cd2) | Encoder L20–23 **FP16** + L0–19 INT8, Decoder, Joint | First native FP16 top-4 Conformer export, resolving INT8 steady-noise token timing instability and lifting M1 Max ANE throughput to `63.9×` realtime; updated weight license to `CC BY-SA 4.0`. Full 27-file streaming and 25-language FLEURS tables published in [`MimicScribe/benchmarks`](https://github.com/MimicScribe/benchmarks/blob/main/live-transcription/results/RESULTS.md). |
+| **2026-11-16** | [`dee963bd`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/dee963bd48a45f5726611a9dfe08abc75493f8b2) | Encoder L20–23 INT8 + Decoder, Joint | First release unfreezing the top four Conformer encoder layers (`20–23`) alongside the prediction decoder and joint network. |
+| **2026-10-14** | [`5edfc817`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/5edfc817ce69dcdf4ca7839bff5ad738e9d390b8) | Decoder + Joint (Encoder frozen INT8) | Model B decoder + joint spoken-form release. |
+| **2026-10-09**–**10-11** | [`06d73144`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/06d731443a9d193afac7c0891c31653f2f2ae72c) / [`ccdb31c9`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/ccdb31c9567e440212529e28dcd85f1cf8e51032) | Decoder + Joint (Encoder frozen INT8) | Initial Core ML spoken-form fine-tune releases. |

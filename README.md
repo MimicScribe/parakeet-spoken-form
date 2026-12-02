@@ -49,6 +49,8 @@ Download the pinned Core ML bundle on Apple Silicon (macOS / iOS with Neural Eng
 huggingface-cli download MimicScribe/parakeet-ultra-spoken-coreml \
   --revision e2061ca242a3b59960ebb615041217ec6c69e4f1 \
   --local-dir ./parakeet-tdt-0.6b-v3-coreml
+
+python3 eval/verify_bundle.py ./parakeet-tdt-0.6b-v3-coreml
 ```
 
 Load it with [`FluidAudio`](https://github.com/FluidInference/FluidAudio) (`AsrModels.load(from:version:.v3)` resolves `directory.deletingLastPathComponent()/parakeet-tdt-0.6b-v3-coreml`):
@@ -99,14 +101,27 @@ This repository is the public companion for the Core ML weights, spoken-form pro
   - `tools/numbers/marker.py`: counted repeat-marker helpers
   - `tools/numbers/scorer/`: form-blind number scorer (`numscore.py`), exact repeat-count scorer (`repeatcount.py`, 231 golden pairs), and paired arm comparison (`paired.py`)
 - [`eval/probe_items.tsv`](eval/probe_items.tsv) — 66-item spoken-form probe table (59 number/symbol formats + 7 controls). Note: the `expect` column stores the **stock written/ITN form** (e.g. `4:15`, `127.0.0.1`, `$12.50`) used as a regression pattern to detect unwanted digit output, not the desired spoken-form transcript.
+- [`eval/check_probes.py`](eval/check_probes.py) — standalone checker that scores transcripts (`JSONL` or `TSV`) against `eval/probe_items.tsv` for regressions into written/ITN form.
+- [`eval/verify_bundle.py`](eval/verify_bundle.py) — SHA-256 and byte-size verifier for all 20 Core ML bundle files at revision `e2061ca2`.
 
-Run the standalone utility suite with Python standard library only (no `pytest` or third-party packages required):
+Run the standalone utility and eval self-tests with Python standard library only (no `pytest` or third-party packages required):
 
 ```bash
 sh tools/run_tests.sh
 ```
 
 **Closed-source boundary:** The current training pipeline, data mixes, and [MimicScribe](https://mimicscribe.app)'s Swift streaming merge harness are closed-source and not distributed here. The initial October 2026 Model B prototype scripts remain accessible in git history for reference.
+
+## Release history
+
+Full release notes live in [`CHANGELOG.md`](CHANGELOG.md):
+
+| Date | HF Revision | Highlights |
+|---|---|---|
+| **2026-12-01** | [`e2061ca2`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/e2061ca242a3b59960ebb615041217ec6c69e4f1) | Eliminated residual live-preview English digit flashes (`0/825` unseen meetings, `0/2,883` dense held-out English); `22.10%` unseen AMI WER; `2,228/2,425` unseen E22 figures |
+| **2026-11-25** | [`9e462b9f`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/9e462b9f9d06b61ff3358bb46ba39400b7a91cd2) | Native FP16 top-4 Conformer encoder (L20–23), resolving INT8 noise timing instability and lifting M1 Max ANE throughput to `63.9×` RT; `CC BY-SA 4.0` |
+| **2026-11-16** | [`dee963bd`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/dee963bd48a45f5726611a9dfe08abc75493f8b2) | First release unfreezing top-4 Conformer encoder layers (INT8) alongside decoder and joint |
+| **2026-10-14** | [`5edfc817`](https://huggingface.co/MimicScribe/parakeet-ultra-spoken-coreml/commit/5edfc817ce69dcdf4ca7839bff5ad738e9d390b8) | Model B decoder + joint release (encoder frozen INT8) |
 
 ## Credits and lineage
 
