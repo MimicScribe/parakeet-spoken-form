@@ -1,20 +1,12 @@
 __pycache__/
+*.pyc
 *.wav
 *.nemo
 *.ckpt
 .env
 .venv/
-*.pyc
-
-
-# local run logs and tool state (may hold local paths)
-/p3_*.log
-/run_p3_pt.sh
+.pytest_cache/
+.ruff_cache/
 .serena/
-
-# stray root logs and scripts
 /*.log
 /*.sh
-
-.pytest_cache/
-/pipeline/listen/

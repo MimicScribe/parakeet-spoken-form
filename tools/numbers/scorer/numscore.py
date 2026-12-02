@@ -1,4 +1,4 @@
-"""Form-blind number scorer v2.2 (2026-10-24; v2 of 2026-10-23 is frozen in numscore_v2_frozen.py).
+"""Form-blind number scorer v2.2.
 v2.2 (blind spots found by independent review; each fix can be switched off via FIX[...] to measure it alone):
   FIX["slot"]    slots of a " | " reference never share token ids, so "8 | 9" can no longer match the hyp "89";
   FIX["hyphen"]  hyphen chains ("2-3", "1932-33") join across the hyphen only if >= 3 segments or >= 7 digits

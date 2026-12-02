@@ -89,7 +89,7 @@ CROSS = [  # all surfaces of one expression must canonicalise to ONE string (oth
 CROSS_NEG = [("2.5 lakh", "25 lakh"), ("3.2e-5", "3.2e-6"), ("2x4", "2x6"), ("12000000", "1200000"), ("10^6", "10^5"), ("192.168.0.1", "192.168.1.0")]
 
 
-MARKED = [  # hypotheses carrying counted repeat markers: stripped before reading, reported apart (reference stays UNMARKED). Final set: copy1 '\u00a1', copy2 '\u00bf', copy3+ '\u00a1\u00a1'
+MARKED = [  # hypotheses carrying counted repeat markers: stripped before reading, reported apart (reference stays UNMARKED). Repeat markers: 1x '\u00a1', 2x '\u00bf', 3x+ '\u00a1\u00a1'
     ("22", "two\u00a1 two", E), ("222", "two\u00a1 two\u00bf two", E), ("2222", "two\u00a1 two\u00bf two\u00a1\u00a1 two", E), ("22222", "two\u00a1 two\u00bf two\u00a1\u00a1 two\u00a1\u00a1 two", E),
     ("222", "two\u00a1 two", "repeat_drop"), ("22", "two\u00a1 two\u00bf two", "repeat_add"), ("22", "2\u00a12", E), ("2233", "two\u00a1 two three\u00a1 three", E), ("22", "double two", E),
     ("2222", "two\u00a1 two\u00bf two", "repeat_drop"), ("22", "two\u00a1two", E), ("22", "two \u00a1 two", E), ("0", "\u00bfzero", E), ("5", "\u00bfcinco? five", E)]
